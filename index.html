@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pirnazarov Abror | Web Dasturchi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { 
+            background-color: #000; 
+            color: white; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: row; /* Kompyuterda yonma-yon */
+        }
+
+        /* --- Sidebar (Kompyuter uchun) --- */
+        .sidebar { 
+            width: 300px; 
+            display: flex; 
+            flex-direction: column; 
+            border-right: 1px solid #222; 
+            padding: 20px; 
+            flex-shrink: 0;
+            background: #000;
+        }
+        
+        .profile-img { 
+            width: 100%; 
+            height: 180px; 
+            background: #111; 
+            border-radius: 10px; 
+            margin-bottom: 15px; 
+            border: 2px solid #8a2be2; 
+            overflow: hidden; 
+        }
+        .profile-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        h1 { font-size: 20px; margin-bottom: 20px; color: #fff; text-align: center; border-bottom: 1px solid #222; padding-bottom: 10px; }
+
+        .menu-btns { display: flex; flex-direction: column; gap: 10px; }
+
+        /* Tugmalar dizayni */
+        .btn {
+            position: relative; width: 100%; padding: 12px; font-size: 14px; color: #8a2be2;
+            background: transparent; border: 2px solid #8a2be2; border-radius: 10px;
+            cursor: pointer; overflow: hidden; transition: 0.4s; z-index: 1;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .btn::before { content: ""; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background-color: #8a2be2; transition: 0.4s ease-in-out; z-index: -1; }
+        .btn:hover::before { left: 0; }
+        .btn:hover { color: #000; font-weight: bold; box-shadow: 0 0 15px #8a2be2; }
+
+        /* --- Content Area --- */
+        .content-area { 
+            flex-grow: 1; 
+            padding: 40px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            overflow-y: auto;
+        }
+        .info-box { display: none; width: 100%; max-width: 800px; animation: fadeIn 0.6s ease; }
+        h2 { color: #8a2be2; margin-bottom: 15px; }
+
+        /* Bepul Kodlar */
+        #search-input { width: 100%; padding: 12px; background: #111; border: 2px solid #8a2be2; border-radius: 10px; color: white; margin-bottom: 15px; outline: none; }
+        .code-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; max-height: 400px; overflow-y: auto; }
+        .code-card { background: #0a0a0a; padding: 10px; border-radius: 10px; border: 1px solid #333; }
+        .code-card code { display: block; background: #000; color: #0f0; padding: 5px; font-size: 11px; margin-top: 5px; }
+
+        /* Bog'lanish */
+        .contact-card { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; background: #111; padding: 12px; border-radius: 10px; border: 1px solid #8a2be2; margin-bottom: 10px; }
+        .social-row { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+        .social-row a { font-size: 40px; color: #8a2be2; }
+
+        /* --- TELEFONLAR UCHUN MOSLASHUV (RESPONSIVE) --- */
+        @media (max-width: 768px) {
+            body { flex-direction: column; overflow-y: auto; padding: 10px; }
+            
+            .sidebar { 
+                width: 100%; 
+                border-right: none; 
+                border-bottom: 1px solid #222; 
+                padding-right: 0; 
+                padding-bottom: 20px; 
+                height: auto;
+            }
+            
+            .profile-img { height: 150px; width: 150px; margin: 0 auto 15px; border-radius: 50%; } /* Telefonda rasm yumaloq */
+            
+            .menu-btns { 
+                display: grid; 
+                grid-template-columns: 1fr 1fr; /* Tugmalar 2 qator bo'ladi */
+                gap: 8px; 
+            }
+            
+            .btn { font-size: 12px; padding: 10px; }
+
+            .content-area { padding: 20px; }
+            
+            h2 { font-size: 22px; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="profile-img">
+            <img src="c:\Users\TEXNO\Downloads\5339083849096433446_121.jpg" alt="Pirnazarov Abror">
+        </div>
+        <h1>Pirnazarov Abror</h1>
+        <div class="menu-btns">
+            <button class="btn" onclick="show('home')"><i class="fas fa-home"></i> Home</button>
+            <button class="btn" onclick="show('portfolio')"><i class="fas fa-images"></i> Portfoliyo</button>
+            <button class="btn" onclick="show('codes')"><i class="fas fa-file-code"></i> Kodlar</button>
+            <button class="btn" onclick="show('contact')"><i class="fas fa-headset"></i> Bog'lanish</button>
+            <button class="btn" onclick="show('about')"><i class="fas fa-user-edit"></i> Haqimda</button>
+            <button class="btn" onclick="show('profile')"><i class="fas fa-user-circle"></i> Profile</button>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div id="home" class="info-box" style="text-align: center;">
+            <h2>Xush kelibsiz!</h2>
+            <p>Assalomu alaykum men web dasturchi bolaman html, css, va telegram botlar bilan ishlayman bizni kuzatishda davom eting.</p>
+        </div>
+
+        <div id="codes" class="info-box">
+            <h2>Kodlar Ombori</h2>
+            <input type="text" id="search-input" placeholder="Kod qidirish..." onkeyup="filterCodes()">
+            <div class="code-grid" id="code-list">
+                <div class="code-card"><h3>HTML Button</h3><code>&lt;button&gt;OK&lt;/button&gt;</code></div>
+                <div class="code-card"><h3>CSS Center</h3><code>margin: auto;</code></div>
+                <div class="code-card"><h3>JS Alert</h3><code>alert('Hi');</code></div>
+                <div class="code-card"><h3>Py Bot</h3><code>bot.send_message()</code></div>
+            </div>
+        </div>
+
+        <div id="contact" class="info-box" style="text-align: center;">
+            <p style="margin-bottom: 15px;">Biz bilan bog'laning:</p>
+            <a href="tel:+998932060984" class="contact-card"><i class="fas fa-phone-alt"></i> +998 93 206 09 84</a>
+            <a href="mailto:abrorpirnazarov05@gmail.com" class="contact-card"><i class="fas fa-envelope"></i> abrorpirnazarov05@gmail.com</a>
+            
+            <div class="social-row">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+
+        <div id="profile" class="info-box">
+            <h2>Shaxsiy Profile</h2>
+            <p>Men <strong>Pirnazarov Abror</strong> 9-sinf o'quvchisi bo'laman. Men IT sohasi bo'yicha web dizayner va dasturchiman. Men har xil telegram botlar, saytlar va har xil dizaynerlik ishlari bilan shug'ullanaman.</p>
+        </div>
+        
+        <div id="portfolio" class="info-box"><h2>Portfolio</h2><p>Loyihalar yaqin orada...</p></div>
+        <div id="about" class="info-box"><h2>Haqimda</h2><p>IT sohasida yosh mutaxassis.</p></div>
+
+    </div>
+
+    <script>
+        function show(id) {
+            const sections = document.querySelectorAll('.info-box');
+            sections.forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+        function filterCodes() {
+            let input = document.getElementById('search-input').value.toLowerCase();
+            let cards = document.getElementsByClassName('code-card');
+            for (let i = 0; i < cards.length; i++) {
+                cards[i].style.display = cards[i].innerText.toLowerCase().includes(input) ? "block" : "none";
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => show('home'));
+    </script>
+</body>
+</html>
